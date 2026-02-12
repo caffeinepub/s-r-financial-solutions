@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component with hash-based routing between marketing homepage and admin leads page, wrapped in SiteLayout.",
+  "frontend/src/pages/MarketingHome.tsx": "Complete marketing homepage with hero section, services, benefits, trust statement, lead capture form, and contact sections with smooth scroll navigation.",
+  "frontend/src/pages/AdminLeads.tsx": "Admin dashboard for viewing and managing loan application leads with authentication checks, access control, and status update functionality.",
+  "frontend/src/components/layout/SiteLayout.tsx": "Root layout wrapper component that applies consistent styling and structure across all pages.",
+  "frontend/src/components/layout/SiteHeader.tsx": "Sticky header component with logo, brand name, Admin shortcut link, and primary CTAs that scroll to the application form.",
+  "frontend/src/components/layout/SiteFooter.tsx": "Footer component with brand identity, contact information, service links, and required attribution with UTM tracking.",
+  "frontend/src/components/sections/ServicesSection.tsx": "Services section displaying four loan types (personal, business, emergency, debt consolidation) with icons and descriptions.",
+  "frontend/src/components/sections/WhyChooseUsSection.tsx": "Benefits section highlighting six key advantages (quick approval, easy application, secure transactions, minimal documentation, competitive rates, dedicated support).",
+  "frontend/src/components/sections/ContactSection.tsx": "Contact information section with clickable phone, email, and office address displayed in card format.",
+  "frontend/src/components/leads/LeadCaptureForm.tsx": "Lead capture form with validation, success/error states, and backend integration for submitting loan applications.",
+  "frontend/src/components/auth/LoginButton.tsx": "Authentication button component using Internet Identity with login/logout functionality and query cache clearing.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for creating leads, fetching all leads, and updating lead status with proper error handling and cache invalidation.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using teal/green accent color (hue 155) for trustworthy financial brand aesthetic in light and dark modes.",
+  "frontend/index.html": "HTML entry point with SEO metadata and updated page title for S.R Financial Solutions.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended color tokens, Inter font family, enhanced shadows, and consistent border radius system."
+}

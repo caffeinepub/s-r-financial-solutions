@@ -1,0 +1,24 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-visible-shortcut-button-in-the-main-site-header-navigation-that-links-to-the-admin-dashboard-route-admin-the-button-label-must-be-in-english-e-g-admin-dashboard-or-admin-login-and-should-match-the-existing-header-cta-styling",
+      "featureTitle": "Add a visible shortcut button in the main site header navigation that links to the Admin Dashboard route (`#/admin`). The button label must be in English (e.g., \"Admin Dashboard\" or \"Admin Login\") and should match the existing header CTA styling.",
+      "files": [
+        "frontend/src/components/layout/SiteHeader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

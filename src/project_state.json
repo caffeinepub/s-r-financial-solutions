@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Website project for S.R Financial Solutions (loan provider agency) to present loan services and drive applications/leads with professional, trustworthy content and clear contact/CTA.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-multi-section-marketing-website-for-s-r-financial-solutions-that-clearly-presents-the-agency-as-a-fast-reliable-flexible-loan-provider-and-drives-visitors-to-apply-or-request-a-free-consultation",
+      "title": "Create a responsive multi-section marketing website for “S.R Financial Solutions” that clearly presents the agency as a fast, reliable, flexible loan provider and drives visitors to apply or request a free consultation.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-site-content-sections-using-the-provided-copy-themes-1-hero-value-proposition-fast-reliable-flexible-2-services-overview-for-personal-loans-business-loans-emergency-loans-and-debt-consolidation-3-why-choose-us-quick-approval-easy-application-secure-transactions-minimal-documentation-competitive-rates-customer-support-4-trust-transparency-statement-no-hidden-terms-5-contact-section-with-the-exact-contact-details-provided",
+      "title": "Add site content sections using the provided copy themes: (1) Hero value proposition (fast, reliable, flexible), (2) Services overview for Personal Loans, Business Loans, Emergency Loans, and Debt Consolidation, (3) Why Choose Us (quick approval, easy application, secure transactions, minimal documentation, competitive rates, customer support), (4) Trust/Transparency statement (no hidden terms), (5) Contact section with the exact contact details provided.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-lead-capture-form-apply-free-consultation-that-collects-full-name-phone-number-email-optional-loan-type-personal-business-emergency-debt-consolidation-desired-amount-optional-and-message-optional-include-clear-consent-confirmation-text-and-success-error-states",
+      "title": "Implement a lead capture form (Apply / Free Consultation) that collects: full name, phone number, email (optional), loan type (personal/business/emergency/debt consolidation), desired amount (optional), and message (optional). Include clear consent/confirmation text and success/error states.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-only-page-that-uses-internet-identity-login-to-view-submitted-leads-and-update-lead-status-new-contacted-closed-restrict-admin-access-to-a-configurable-allowlist-of-principals-stored-in-the-backend",
+      "title": "Add an admin-only page that uses Internet Identity login to view submitted leads and update lead status (New/Contacted/Closed). Restrict admin access to a configurable allowlist of principals stored in the backend.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-consistent-visual-theme-for-a-trustworthy-financial-brand-e-g-clean-layout-high-readability-typography-neutral-light-palette-with-a-single-accent-color-that-is-not-blue-purple-and-apply-it-across-all-pages-sections-using-tailwind-styling",
+      "title": "Add a consistent visual theme for a trustworthy financial brand (e.g., clean layout, high readability typography, neutral/light palette with a single accent color that is not blue/purple) and apply it across all pages/sections using Tailwind styling.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-seo-and-usability-basics-meaningful-page-title-metadata-clear-section-headings-accessible-form-labels-and-clickable-contact-actions-tap-to-call-phone-numbers-and-mailto-email",
+      "title": "Add SEO and usability basics: meaningful page title/metadata, clear section headings, accessible form labels, and clickable contact actions (tap-to-call phone numbers and mailto email).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-generated-images-as-static-assets-under-frontend-public-assets-generated-and-use-them-on-the-site-logo-in-header-footer-hero-image-in-the-top-section-service-icons-near-the-services-list",
+      "title": "Add the required generated images as static assets under frontend/public/assets/generated and use them on the site (logo in header/footer, hero image in the top section, service icons near the services list).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-visible-shortcut-button-in-the-main-site-header-navigation-that-links-to-the-admin-dashboard-route-admin-the-button-label-must-be-in-english-e-g-admin-dashboard-or-admin-login-and-should-match-the-existing-header-cta-styling",
+      "title": "Add a visible shortcut button in the main site header navigation that links to the Admin Dashboard route (`#/admin`). The button label must be in English (e.g., \"Admin Dashboard\" or \"Admin Login\") and should match the existing header CTA styling.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a professional marketing website for S.R Financial Solutions showcasing loan services (personal, business, emergency, debt consolidation) with strong calls-to-action and contact details.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Backend: Add stable storage and APIs to create and list consultation/application leads. Each lead record must include: id, createdAt timestamp, name, phone, email?, loanType, amount?, message?, and a status field (e.g., New/Contacted/Closed).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add a visible shortcut “Admin Login” / “Admin Dashboard” button in the site navigation that links to the admin route (#/admin) for authorized users.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "S.R Financial Solutions",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Admin Dashboard shortcut button to header",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Add a header navigation shortcut linking to the existing admin route (#/admin) with styling consistent with current header CTAs.",
+      "acceptanceCriteria": [
+        "On the marketing/home page, the header contains an \"Admin\" shortcut button/link that navigates to `#/admin`.",
+        "Navigation uses the existing hash-based routing behavior so that `window.location.hash` becomes exactly `#/admin` (and `frontend/src/App.tsx` renders the admin page).",
+        "User-facing label text for the shortcut is in English.",
+        "The shortcut is visually consistent with the current header (Tailwind styling, spacing, hover/focus states) and remains usable on common screen sizes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Add an \"Admin Dashboard\" (or \"Admin Login\") shortcut button/link in the existing header CTA area using an anchor with href=\"#/admin\" to preserve hash-based routing; match existing Tailwind CTA styles (spacing, hover/focus) and ensure responsive usability (e.g., avoid overflow on small screens)."
+        }
+      ]
+    }
+  ]
+}

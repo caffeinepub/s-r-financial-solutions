@@ -1,0 +1,40 @@
+{
+  "kind": "build_request",
+  "title": "Add Admin Dashboard shortcut button to site header",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Add a visible shortcut button in the main site header navigation that links to the Admin Dashboard route (`#/admin`). The button label must be in English (e.g., \"Admin Dashboard\" or \"Admin Login\") and should match the existing header CTA styling.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-msg-user-1"
+        ],
+        "quotes": [
+          "Please add shortcut button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On the marketing/home page, the header contains an \"Admin\" shortcut button/link that navigates to `#/admin`.",
+        "Navigation uses the existing hash-based routing behavior so that `window.location.hash` becomes exactly `#/admin` (and `frontend/src/App.tsx` renders the admin page).",
+        "User-facing label text for the shortcut is in English.",
+        "The shortcut is visually consistent with the current header (Tailwind styling, spacing, hover/focus states) and remains usable on common screen sizes."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/components/ui (read-only).",
+    "Do not edit files listed as immutable paths in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Keep routing hash-based as currently implemented (no migration to other routing solutions)."
+  ],
+  "nonGoals": [
+    "Adding new admin capabilities beyond linking to the existing `#/admin` page.",
+    "Changing backend admin authorization rules or the admin allowlist behavior.",
+    "Adding third-party authentication providers (Internet Identity remains the only auth method)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
