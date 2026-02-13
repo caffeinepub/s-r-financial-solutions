@@ -1,10 +1,21 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
+  "projectStateVersion": 23,
   "summary": "Website project for S.R Financial Solutions (loan provider agency) to present loan services and drive applications/leads with professional, trustworthy content and clear contact/CTA.",
-  "architectural_notes": [],
-  "known_issues": [],
-  "isFixRequest": false,
+  "architectural_notes": [
+    "Draft Version 6 successfully deployed; awaiting verification/fix for application form submissions.",
+    "Draft Version 7 deployed for review.",
+    "Draft Version 8 deployed to production/live.",
+    "User provided Internet Identity principal to be added to backend admin allowlist: ppn4w-wvm3w-4qvvg-5e256-bp3w7-65nul-2ggtj-z2ai3-miax3-g4cxu-lae"
+  ],
+  "known_issues": [
+    "Header navigation “Admin Login/Admin Dashboard” button link (#/admin) is not working as expected.",
+    "Application submission fails with an \"application submission failed\" error when users attempt to submit the Apply/Free Consultation lead form.",
+    "Application/consultation form submissions are still failing after Draft Version 6 deployment (user reports it still cannot process application form).",
+    "Admin Dashboard access denied after Internet Identity authentication (“you don’t have permission”) indicating admin allowlist/authorization configuration issue.",
+    "Deployment error occurred during build/deploy while packaging/pushing code to the network (technical snafu)."
+  ],
+  "isFixRequest": true,
   "existing_features": [
     {
       "id": "feature-create-a-responsive-multi-section-marketing-website-for-s-r-financial-solutions-that-clearly-presents-the-agency-as-a-fast-reliable-flexible-loan-provider-and-drives-visitors-to-apply-or-request-a-free-consultation",
@@ -69,6 +80,102 @@
         "REQ-9"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-fix-hash-based-routing-so-that-clicking-the-header-admin-button-immediately-navigates-to-the-admin-dashboard-without-requiring-a-full-page-reload-and-so-that-the-admin-route-is-recognized-even-if-the-hash-includes-additional-segments-or-query-parameters-e-g-admin-and-admin",
+      "title": "Fix hash-based routing so that clicking the header Admin button immediately navigates to the Admin dashboard without requiring a full page reload, and so that the Admin route is recognized even if the hash includes additional segments or query parameters (e.g., `#/admin` and `#/admin?...`).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-header-admin-navigation-control-to-use-an-english-label-that-matches-the-intended-feature-wording-for-example-admin-dashboard-or-admin-login-and-ensure-it-visually-matches-the-existing-header-cta-button-styling-while-still-linking-to-admin",
+      "title": "Update the header Admin navigation control to use an English label that matches the intended feature wording (for example, \"Admin Dashboard\" or \"Admin Login\") and ensure it visually matches the existing header CTA/button styling while still linking to `#/admin`.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-adjust-the-placement-and-responsive-layout-of-the-admin-dashboard-navigation-control-in-the-site-header-so-it-is-visually-secondary-to-the-primary-ctas-apply-now-and-free-consultation-and-does-not-crowd-the-header-on-small-screens",
+      "title": "Adjust the placement and responsive layout of the \"Admin Dashboard\" navigation control in the site header so it is visually secondary to the primary CTAs (\"Apply Now\" and \"Free Consultation\") and does not crowd the header on small screens.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-promote-draft-version-4-of-the-s-r-financial-solutions-application-to-the-live-production-deployment-target",
+      "title": "Promote Draft Version 4 of the S.R Financial Solutions application to the live (production) deployment target.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-apply-free-consultation-form-submission-so-that-creating-a-lead-succeeds-reliably-for-anonymous-not-logged-in-users-eliminating-the-submission-failed-application-submission-failed-error",
+      "title": "Fix the Apply / Free Consultation form submission so that creating a lead succeeds reliably for anonymous (not logged-in) users, eliminating the “Submission Failed / application submission failed” error.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-error-handling-for-failed-lead-submissions-by-surfacing-a-clear-english-user-facing-error-message-and-logging-actionable-technical-details-for-debugging-without-exposing-secrets",
+      "title": "Improve error handling for failed lead submissions by surfacing a clear, English user-facing error message and logging actionable technical details for debugging (without exposing secrets).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-lead-creation-request-payload-so-the-frontend-sends-candid-compatible-values-for-loantype-variants-and-opt-fields-email-amount-message-when-calling-createlead-ensuring-anonymous-not-logged-in-users-can-submit-the-apply-free-consultation-form-successfully",
+      "title": "Fix the lead creation request payload so the frontend sends Candid-compatible values for `LoanType` variants and `opt` fields (`email`, `amount`, `message`) when calling `createLead`, ensuring anonymous (not logged-in) users can submit the Apply/Free Consultation form successfully.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-client-side-debugging-for-failed-submissions-by-capturing-and-logging-actionable-error-details-from-the-failed-createlead-call-including-a-normalized-error-message-and-any-available-agent-reject-metadata-while-keeping-the-user-facing-message-in-clear-english",
+      "title": "Improve client-side debugging for failed submissions by capturing and logging actionable error details from the failed `createLead` call (including a normalized error message and any available agent/reject metadata) while keeping the user-facing message in clear English.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-admin-dashboard-access-denied-state-to-show-clear-actionable-instructions-for-gaining-access-including-displaying-the-currently-authenticated-internet-identity-principal-and-guidance-that-admin-access-requires-being-added-to-the-backend-admin-allowlist",
+      "title": "Update the Admin Dashboard “Access Denied” state to show clear, actionable instructions for gaining access, including displaying the currently authenticated Internet Identity Principal and guidance that admin access requires being added to the backend admin allowlist.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-detect-when-admin-authorization-likely-failed-because-the-access-control-initialization-secret-was-not-provided-and-show-an-additional-non-secret-hint-explaining-that-the-site-owner-may-need-to-open-the-admin-route-with-the-caffeineadmintoken-url-parameter-while-logged-in-to-bootstrap-initialize-admin-permissions",
+      "title": "Detect when admin authorization likely failed because the access-control initialization secret was not provided, and show an additional non-secret hint explaining that the site owner may need to open the admin route with the `caffeineAdminToken` URL parameter while logged in to bootstrap/initialize admin permissions.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-backend-query-method-that-allows-the-frontend-to-reliably-check-whether-the-caller-has-admin-permission-without-attempting-an-admin-only-leads-fetch-and-use-it-to-provide-a-more-accurate-admin-access-ux-e-g-show-you-are-logged-in-but-not-authorized-immediately",
+      "title": "Add a backend query method that allows the frontend to reliably check whether the caller has admin permission (without attempting an admin-only leads fetch), and use it to provide a more accurate admin access UX (e.g., show “You are logged in, but not authorized” immediately).",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-run-and-pass-the-production-deployment-parity-checklist-steps-documented-in-frontend-deployment-live-md-ensuring-production-readiness-without-introducing-feature-ui-routing-schema-changes",
+      "title": "Run and pass the production deployment parity checklist steps documented in `frontend/DEPLOYMENT-LIVE.md`, ensuring production readiness without introducing feature/UI/routing/schema changes.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -90,6 +197,36 @@
       "id": "AR-6",
       "summary": "Add a visible shortcut “Admin Login” / “Admin Dashboard” button in the site navigation that links to the admin route (#/admin) for authorized users.",
       "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Adjust the placement of the header Admin Login/Admin Dashboard button in the main navigation (UI/layout tweak).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add the Internet Identity principal \"ppn4w-wvm3w-4qvvg-5e256-bp3w7-65nul-2ggtj-z2ai3-miax3-g4cxu-lae\" to the backend admin allowlist so that this user passes the backend admin permission checks (e.g., AccessControl.hasPermission(..., #admin)) and can access the Admin Leads dashboard after logging in with Internet Identity.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add the Internet Identity principal \"ppn4w-wvm3w-4qvvg-5e256-bp3w7-65nul-2ggtj-z2ai3-miax3-g4cxu-lae\" to the backend admin allowlist used by the AccessControl permission checks (e.g., `AccessControl.hasPermission(..., #admin)` / `AccessControl.isAdmin(...)`) so that this principal is authorized to access admin-only lead APIs and the Admin Leads dashboard after logging in.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Diagnose and fix the root cause of the current build/deployment failure so the application can be packaged and deployed to the Internet Computer network without errors.",
+      "reqIds": [
+        "REQ-23"
+      ],
       "status": "pending"
     }
   ],

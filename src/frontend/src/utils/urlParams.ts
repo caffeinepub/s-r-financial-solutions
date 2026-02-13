@@ -33,6 +33,25 @@ export function getUrlParameter(paramName: string): string | null {
 }
 
 /**
+ * Checks if a parameter exists in the URL or sessionStorage without exposing its value
+ * Useful for security-sensitive checks where you only need to know if a parameter is present
+ *
+ * @param paramName - The name of the parameter to check
+ * @returns True if the parameter exists (in URL or session), false otherwise
+ */
+export function hasParameter(paramName: string): boolean {
+    // Check URL first
+    const urlValue = getUrlParameter(paramName);
+    if (urlValue !== null) {
+        return true;
+    }
+
+    // Check session storage
+    const sessionValue = getSessionParameter(paramName);
+    return sessionValue !== null;
+}
+
+/**
  * Stores a parameter in sessionStorage for persistence across navigation
  * Useful for maintaining state like admin tokens throughout the session
  *

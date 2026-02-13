@@ -1,40 +1,71 @@
 {
   "kind": "build_request",
-  "title": "Add Admin Dashboard shortcut button to site header",
-  "priority": "normal",
+  "title": "Fix build/deployment failure and restore successful network deployment",
+  "priority": "high",
   "requirements": [
     {
-      "id": "REQ-9",
-      "text": "Add a visible shortcut button in the main site header navigation that links to the Admin Dashboard route (`#/admin`). The button label must be in English (e.g., \"Admin Dashboard\" or \"Admin Login\") and should match the existing header CTA styling.",
-      "target": "frontend",
+      "id": "REQ-23",
+      "text": "Diagnose and fix the root cause of the current build/deployment failure so the application can be packaged and deployed to the Internet Computer network without errors.",
+      "target": "both",
       "source": {
         "messageIds": [
-          "recent-msg-user-1"
+          "msg-2",
+          "msg-3"
         ],
         "quotes": [
-          "Please add shortcut button"
+          "🙏 Something went wrong with the deployment",
+          "Fix it"
         ]
       },
       "acceptanceCriteria": [
-        "On the marketing/home page, the header contains an \"Admin\" shortcut button/link that navigates to `#/admin`.",
-        "Navigation uses the existing hash-based routing behavior so that `window.location.hash` becomes exactly `#/admin` (and `frontend/src/App.tsx` renders the admin page).",
-        "User-facing label text for the shortcut is in English.",
-        "The shortcut is visually consistent with the current header (Tailwind styling, spacing, hover/focus states) and remains usable on common screen sizes."
+        "A fresh build + deploy completes successfully without deployment/package/push errors.",
+        "If the failure was caused by missing or misconfigured project files, the repository is updated so the failure no longer occurs in a clean environment.",
+        "If the failure was caused by configuration drift, the production deployment configuration is corrected so the deploy succeeds."
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Run and pass the production deployment parity checklist steps documented in `frontend/DEPLOYMENT-LIVE.md`, ensuring production readiness without introducing feature/UI/routing/schema changes.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Something went wrong with the deployment",
+          "Fix it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required static assets referenced by the checklist are present and load in the deployed site: `sr-financial-hero.dim_1600x900.png`, `sr-financial-logo.dim_512x512.png`, and `sr-financial-service-icons.dim_1024x256.png`.",
+        "Post-deployment smoke tests pass as per the checklist: marketing homepage loads, `#/admin` route loads, and `#/admin?...` route loads.",
+        "No changes are introduced that violate the checklist constraint: no feature, UI, routing, or backend schema changes are made as part of this deployment fix."
       ]
     }
   ],
   "constraints": [
-    "Do not modify any files under frontend/src/components/ui (read-only).",
-    "Do not edit files listed as immutable paths in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
-    "Keep routing hash-based as currently implemented (no migration to other routing solutions)."
+    "Backend must remain a single Motoko actor in `backend/main.mo`.",
+    "Do not edit files under `frontend/src/components/ui` or other immutable frontend paths (`frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useInternetIdentity.tsx`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`, `frontend/src/components/ui`).",
+    "Use English for all user-facing text."
   ],
   "nonGoals": [
-    "Adding new admin capabilities beyond linking to the existing `#/admin` page.",
-    "Changing backend admin authorization rules or the admin allowlist behavior.",
-    "Adding third-party authentication providers (Internet Identity remains the only auth method)."
+    "Adding new product features or new pages.",
+    "Changing the visual design/theme or layout beyond what is strictly required to fix deployment.",
+    "Changing backend data schema or introducing a migration unless it is strictly required for the deployment fix."
   ],
   "imageRequirements": {
     "required": [],
     "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
   }
 }

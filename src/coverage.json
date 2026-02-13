@@ -1,35 +1,49 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-12T07:14:27.711Z",
+  "generatedAt": "2026-02-13T01:56:11.883Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 1,
+    "total": 2,
     "implemented": 1,
     "items": [
       {
-        "id": "REQ-9",
-        "summary": "Add a visible shortcut button in the main site header navigation that links to the Admin Dashboard route (`#/admin`). The button label must be in English (e.g., \"Admin Dashboard\" or \"Admin Login\") and should match the existing header CTA styling.",
+        "id": "REQ-23",
+        "summary": "Diagnose and fix the root cause of the current build/deployment failure so the application can be packaged and deployed to the Internet Computer network without errors.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/public/assets/generated/sr-financial-hero.dim_1600x900.png",
+          "frontend/public/assets/generated/sr-financial-logo.dim_512x512.png",
+          "frontend/public/assets/generated/sr-financial-service-icons.dim_1024x256.png"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-24",
+        "summary": "Run and pass the production deployment parity checklist steps documented in `frontend/DEPLOYMENT-LIVE.md`, ensuring production readiness without introducing feature/UI/routing/schema changes.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/components/layout/SiteHeader.tsx"
+          "frontend/DEPLOYMENT-LIVE.md",
+          "frontend/public/assets/generated/sr-financial-hero.dim_1600x900.png",
+          "frontend/public/assets/generated/sr-financial-logo.dim_512x512.png",
+          "frontend/public/assets/generated/sr-financial-service-icons.dim_1024x256.png"
         ],
         "matchedFiles": [
-          "frontend/src/components/layout/SiteHeader.tsx"
+          "frontend/DEPLOYMENT-LIVE.md"
         ]
       }
     ]
   },
   "changedFiles": [
     "build-request.json",
-    "build-template/README.md",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/DEPLOYMENT-LIVE.md",
+    "frontend/src/utils/urlParams.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

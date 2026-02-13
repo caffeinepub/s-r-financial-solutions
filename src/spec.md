@@ -1,11 +1,11 @@
 # Specification
 
 ## Summary
-**Goal:** Add a visible Admin Dashboard shortcut button to the main site header that links to the existing `#/admin` route.
+**Goal:** Fix the current build/deployment failure so the app can be built and deployed to the Internet Computer network successfully again, while maintaining production-deployment parity.
 
 **Planned changes:**
-- Update the header navigation to include an English-labeled "Admin" shortcut button/link pointing to `#/admin`.
-- Style the shortcut to match the existing header CTA (consistent Tailwind classes, spacing, and hover/focus behavior) and ensure it remains usable on common screen sizes.
-- Ensure navigation preserves the current hash-based routing behavior so the URL hash becomes exactly `#/admin` and the admin page renders via existing app routing.
+- Diagnose and resolve the root cause of the deployment/build failure (e.g., missing/misconfigured files or configuration drift) so a clean build + deploy completes without errors.
+- Run and satisfy the production deployment parity checklist in `frontend/DEPLOYMENT-LIVE.md`, ensuring required referenced static assets are present and post-deploy smoke tests pass (`#/`, `#/admin`, and `#/admin?...`).
+- Limit changes strictly to what is required for deployment success (no feature, UI, routing, or backend schema changes as part of the fix).
 
-**User-visible outcome:** Users can click an "Admin" shortcut in the site header on the marketing/home page to navigate directly to the Admin Dashboard at `#/admin`.
+**User-visible outcome:** The application deploys successfully to the Internet Computer network, and the deployed site loads correctly for the marketing homepage and admin routes with all required static assets available.

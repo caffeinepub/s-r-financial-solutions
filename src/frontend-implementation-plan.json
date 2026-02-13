@@ -1,22 +1,62 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add Admin Dashboard shortcut button to header",
+  "title": "Restore successful IC deployment by fixing missing production static assets and verifying deployment parity",
   "requirements": [
     {
-      "id": "REQ-9",
-      "summary": "Add a header navigation shortcut linking to the existing admin route (#/admin) with styling consistent with current header CTAs.",
+      "id": "REQ-23",
+      "summary": "Fix the frontend-side root cause of the current build/deployment failure so packaging/deploy can complete without errors.",
       "acceptanceCriteria": [
-        "On the marketing/home page, the header contains an \"Admin\" shortcut button/link that navigates to `#/admin`.",
-        "Navigation uses the existing hash-based routing behavior so that `window.location.hash` becomes exactly `#/admin` (and `frontend/src/App.tsx` renders the admin page).",
-        "User-facing label text for the shortcut is in English.",
-        "The shortcut is visually consistent with the current header (Tailwind styling, spacing, hover/focus states) and remains usable on common screen sizes."
+        "A fresh build + deploy completes successfully without deployment/package/push errors.",
+        "If the failure was caused by missing or misconfigured project files, the repository is updated so the failure no longer occurs in a clean environment.",
+        "If the failure was caused by configuration drift, the production deployment configuration is corrected so the deploy succeeds."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "path": "frontend/public/assets/generated/sr-financial-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the required hero image asset to the exact production-expected location so the asset is included during packaging and is loadable at runtime. Source content should match the provided workspace asset `generated/sr-financial-hero.dim_1600x900.png`."
+        },
+        {
+          "path": "frontend/public/assets/generated/sr-financial-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the required logo image asset to the exact production-expected location so the asset is included during packaging and is loadable at runtime. Source content should match the provided workspace asset `generated/sr-financial-logo.dim_512x512.png`."
+        },
+        {
+          "path": "frontend/public/assets/generated/sr-financial-service-icons.dim_1024x256.png",
+          "operation": "create",
+          "description": "Add the required service icons strip asset to the exact production-expected location so the asset is included during packaging and is loadable at runtime. Source content should match the provided workspace asset `generated/sr-financial-service-icons.dim_1024x256.png`."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Satisfy `frontend/DEPLOYMENT-LIVE.md` production parity checklist items related to static assets and smoke-test readiness, without introducing feature/UI/routing/schema changes.",
+      "acceptanceCriteria": [
+        "All required static assets referenced by the checklist are present and load in the deployed site: `sr-financial-hero.dim_1600x900.png`, `sr-financial-logo.dim_512x512.png`, and `sr-financial-service-icons.dim_1024x256.png`.",
+        "Post-deployment smoke tests pass as per the checklist: marketing homepage loads, `#/admin` route loads, and `#/admin?...` route loads.",
+        "No changes are introduced that violate the checklist constraint: no feature, UI, routing, or backend schema changes are made as part of this deployment fix."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/DEPLOYMENT-LIVE.md",
           "operation": "modify",
-          "description": "Add an \"Admin Dashboard\" (or \"Admin Login\") shortcut button/link in the existing header CTA area using an anchor with href=\"#/admin\" to preserve hash-based routing; match existing Tailwind CTA styles (spacing, hover/focus) and ensure responsive usability (e.g., avoid overflow on small screens)."
+          "description": "Update the checklist documentation to record/confirm the finalized production asset paths under `frontend/public/assets/generated/` and clarify verification steps so clean-environment builds consistently include the required assets (documentation-only; no UI/routing/feature changes)."
+        },
+        {
+          "path": "frontend/public/assets/generated/sr-financial-hero.dim_1600x900.png",
+          "operation": "modify",
+          "description": "Verify the committed hero image is the correct final production asset (dimensions and filename match exactly) and loads when referenced by the marketing page."
+        },
+        {
+          "path": "frontend/public/assets/generated/sr-financial-logo.dim_512x512.png",
+          "operation": "modify",
+          "description": "Verify the committed logo image is the correct final production asset (dimensions and filename match exactly) and loads when referenced by the header/footer."
+        },
+        {
+          "path": "frontend/public/assets/generated/sr-financial-service-icons.dim_1024x256.png",
+          "operation": "modify",
+          "description": "Verify the committed services icons image is the correct final production asset (dimensions and filename match exactly) and loads when referenced by the services section."
         }
       ]
     }

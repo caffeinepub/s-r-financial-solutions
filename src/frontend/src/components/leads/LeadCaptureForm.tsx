@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCreateLead } from '../../hooks/useQueries';
+import { useActor } from '../../hooks/useActor';
 import { LoanType } from '../../backend';
 
 export default function LeadCaptureForm() {
@@ -15,7 +16,15 @@ export default function LeadCaptureForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  const { actor, isFetching: actorLoading } = useActor();
   const createLeadMutation = useCreateLead();
+
+  // Clear error state when user starts editing
+  useEffect(() => {
+    if (createLeadMutation.isError) {
+      createLeadMutation.reset();
+    }
+  }, [formData]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -34,6 +43,14 @@ export default function LeadCaptureForm() {
       newErrors.loanType = 'Please select a loan type';
     }
 
+    // Validate amount if provided
+    if (formData.amount && formData.amount.trim()) {
+      const amountNum = parseFloat(formData.amount);
+      if (isNaN(amountNum) || amountNum < 0) {
+        newErrors.amount = 'Please enter a valid amount';
+      }
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -41,18 +58,54 @@ export default function LeadCaptureForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Prevent submission if actor is not ready
+    if (!actor || actorLoading) {
+      console.warn('[LeadCaptureForm] Submission blocked: Actor not ready');
+      return;
+    }
+
     if (!validateForm()) {
       return;
     }
 
+    // Safely convert amount to BigInt
+    let amountBigInt: bigint | null = null;
+    if (formData.amount && formData.amount.trim()) {
+      try {
+        const amountNum = parseFloat(formData.amount);
+        if (!isNaN(amountNum) && amountNum >= 0) {
+          amountBigInt = BigInt(Math.floor(amountNum));
+        }
+      } catch (error) {
+        console.error('Amount conversion error:', error);
+        setErrors(prev => ({ ...prev, amount: 'Invalid amount format' }));
+        return;
+      }
+    }
+
+    // Prepare email: convert empty string to null
+    const emailValue = formData.email.trim() || null;
+    
+    // Prepare message: convert empty string to null
+    const messageValue = formData.message.trim() || null;
+
     try {
+      console.log('[LeadCaptureForm] Submitting lead with:', {
+        fullName: formData.fullName.trim(),
+        phone: formData.phone.trim(),
+        email: emailValue,
+        loanType: formData.loanType,
+        amount: amountBigInt?.toString() || null,
+        message: messageValue
+      });
+
       await createLeadMutation.mutateAsync({
         fullName: formData.fullName.trim(),
         phone: formData.phone.trim(),
-        email: formData.email.trim() || null,
+        email: emailValue,
         loanType: formData.loanType as LoanType,
-        amount: formData.amount ? BigInt(formData.amount) : null,
-        message: formData.message.trim() || null
+        amount: amountBigInt,
+        message: messageValue
       });
 
       setIsSubmitted(true);
@@ -66,7 +119,9 @@ export default function LeadCaptureForm() {
       });
       setErrors({});
     } catch (error) {
-      console.error('Failed to submit lead:', error);
+      console.error('[LeadCaptureForm] Failed to submit lead:', error);
+      // Error is handled by the mutation's onError callback
+      // and will be displayed via createLeadMutation.isError
     }
   };
 
@@ -99,12 +154,21 @@ export default function LeadCaptureForm() {
     );
   }
 
+  const isActorReady = !!actor && !actorLoading;
+  const isSubmitDisabled = createLeadMutation.isPending || !isActorReady;
+
   return (
     <form onSubmit={handleSubmit} className="bg-card border border-border rounded-xl p-8 shadow-lg space-y-6">
+      {!isActorReady && (
+        <div className="bg-muted/50 border border-border rounded-lg p-3 text-sm text-muted-foreground text-center">
+          Initializing form... Please wait a moment.
+        </div>
+      )}
+
       {createLeadMutation.isError && (
         <div className="bg-destructive/10 border border-destructive/50 rounded-lg p-4 text-sm text-destructive">
           <p className="font-semibold mb-1">Submission Failed</p>
-          <p>We couldn't process your application. Please try again or contact us directly.</p>
+          <p>We couldn't process your application. Please try again or contact us directly at the phone number below.</p>
         </div>
       )}
 
@@ -176,10 +240,10 @@ export default function LeadCaptureForm() {
             }`}
           >
             <option value="">Select loan type</option>
-            <option value="personal">Personal Loan</option>
-            <option value="business">Business Loan</option>
-            <option value="emergency">Emergency Loan</option>
-            <option value="debtConsolidation">Debt Consolidation</option>
+            <option value={LoanType.personal}>Personal Loan</option>
+            <option value={LoanType.business}>Business Loan</option>
+            <option value={LoanType.emergency}>Emergency Loan</option>
+            <option value={LoanType.debtConsolidation}>Debt Consolidation</option>
           </select>
           {errors.loanType && (
             <p className="mt-1 text-sm text-destructive">{errors.loanType}</p>
@@ -195,10 +259,16 @@ export default function LeadCaptureForm() {
             id="amount"
             value={formData.amount}
             onChange={(e) => handleChange('amount', e.target.value)}
-            className="w-full px-4 py-2.5 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            className={`w-full px-4 py-2.5 border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary ${
+              errors.amount ? 'border-destructive' : 'border-border'
+            }`}
             placeholder="50000"
             min="0"
+            step="1"
           />
+          {errors.amount && (
+            <p className="mt-1 text-sm text-destructive">{errors.amount}</p>
+          )}
         </div>
       </div>
 
@@ -225,7 +295,7 @@ export default function LeadCaptureForm() {
 
       <button
         type="submit"
-        disabled={createLeadMutation.isPending}
+        disabled={isSubmitDisabled}
         className="w-full px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold text-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {createLeadMutation.isPending ? (
@@ -236,6 +306,8 @@ export default function LeadCaptureForm() {
             </svg>
             Submitting...
           </span>
+        ) : !isActorReady ? (
+          'Loading...'
         ) : (
           'Submit Application'
         )}

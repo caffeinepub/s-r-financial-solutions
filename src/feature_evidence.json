@@ -2,10 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-a-visible-shortcut-button-in-the-main-site-header-navigation-that-links-to-the-admin-dashboard-route-admin-the-button-label-must-be-in-english-e-g-admin-dashboard-or-admin-login-and-should-match-the-existing-header-cta-styling",
-      "featureTitle": "Add a visible shortcut button in the main site header navigation that links to the Admin Dashboard route (`#/admin`). The button label must be in English (e.g., \"Admin Dashboard\" or \"Admin Login\") and should match the existing header CTA styling.",
+      "featureId": "feature-run-and-pass-the-production-deployment-parity-checklist-steps-documented-in-frontend-deployment-live-md-ensuring-production-readiness-without-introducing-feature-ui-routing-schema-changes",
+      "featureTitle": "Run and pass the production deployment parity checklist steps documented in `frontend/DEPLOYMENT-LIVE.md`, ensuring production readiness without introducing feature/UI/routing/schema changes.",
       "files": [
-        "frontend/src/components/layout/SiteHeader.tsx"
+        "frontend/DEPLOYMENT-LIVE.md"
       ],
       "components": [
         "authorization@4.0.0",
@@ -16,7 +16,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-9"
+        "REQ-24"
       ],
       "confidence": "high"
     }
